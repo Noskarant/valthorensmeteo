@@ -11,7 +11,7 @@ const LIFTS=[
  {name:'Funitel 3 Vallées',aliases:['Funitel 3 Vallées','3 Vallées','Funitel des 3 Vallées']},
  {name:'TPH Cime Caron',aliases:['TPH Cime Caron','Cime Caron','Téléphérique Cime Caron']}
 ];
-const LOGO_URL='https://www.valthorens.com/app/themes/theme_customer/public/images/logo.86970a371d04ae2b.svg';
+const LOGO_URL='https://saison.valthorens.com/media/image/valthoppu/cms/media/3V_COBRAND_VAL%20THO-vertical.png';
 const EN=new URLSearchParams(location.search).get('lang')==='en';
 document.documentElement.lang=EN?'en':'fr';
 const TRANSLATIONS={
@@ -107,7 +107,7 @@ function sectorHTML(s){
 
 root.innerHTML=[
  '<header class="vd-top">',
- '<div class="vd-logo"><img id="vdLogo" src="'+LOGO_URL+'" alt="Logo Val Thorens">',
+ '<div class="vd-logo"><img id="vdLogo" src="'+LOGO_URL+'" alt="Logo Val Thorens" referrerpolicy="no-referrer">',
  '<span class="vd-logo-fallback">VAL THORENS</span></div>',
  '<a class="vd-news" id="vdNews" href="https://www.valthorens.com/agenda/temps-forts/" target="_blank" rel="noopener" aria-label="Actualités et événements de Val Thorens"><span class="vd-news-label">ACTUALITÉS</span><div class="vd-news-viewport"><div class="vd-news-track" id="vdNewsTrack"></div></div></a>',
  '<div class="vd-clock"><span id="vdDate">—</span><strong id="vdClock">—</strong></div>',
@@ -134,6 +134,7 @@ if(EN){
 const lang=document.createElement('a');lang.className='vd-lang';lang.href=EN?'./':'?lang=en';lang.textContent=EN?'FR':'EN';lang.setAttribute('aria-label',EN?'Français':'English');root.querySelector('.vd-clock').append(lang);
 document.body.append(root);
 $('vdLogo').onerror=()=>{
+ if(!$('vdLogo').dataset.fallback){$('vdLogo').dataset.fallback='1';$('vdLogo').src='https://www.valthorens.com/app/themes/theme_customer/public/images/logo.86970a371d04ae2b.svg';return;}
  $('vdLogo').style.display='none';
  root.querySelector('.vd-logo-fallback').style.display='block';
 };

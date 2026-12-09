@@ -33,16 +33,21 @@
  #valthorensDemo .vd-news-group[aria-hidden="true"]{display:none}
 }
 
-/* Logo officiel agrandi : proportions conservées, bandeau adapté. */
+/* Logo grand, aligné à gauche ; largeur naturelle pour libérer le bandeau. */
 #valthorensDemo .vd-top{border-bottom-color:#0BBBEF}
-#valthorensDemo .vd-logo{width:clamp(210px,21vw,330px);height:100%;min-height:0;max-height:100%;padding:0;overflow:visible}
-#valthorensDemo .vd-logo img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;transform:none}
+#valthorensDemo .vd-logo{flex:0 0 auto;width:auto;height:100%;min-height:0;max-height:100%;padding:0;overflow:visible;justify-content:flex-start}
+#valthorensDemo .vd-logo img{display:block;width:auto;height:100%;max-width:clamp(150px,20vw,290px);max-height:100%;object-fit:contain;object-position:left center;transform:none}
 @media(min-width:901px){
  #valthorensDemo{grid-template-rows:clamp(78px,11.5vh,110px) clamp(68px,11vh,96px) minmax(0,1fr) clamp(66px,10vh,90px) 20px}
- #valthorensDemo .vd-top{padding:2px 21px}
+ #valthorensDemo .vd-top{padding:2px 12px 2px 5px;gap:7px}
+ #valthorensDemo .vd-news{gap:7px}
+ #valthorensDemo .vd-news-label{padding-right:7px}
+ #valthorensDemo .vd-news-viewport{mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 8px),transparent)}
 }
 @media(max-width:900px){
- #valthorensDemo .vd-logo{width:190px;height:85px;max-height:none}
+ #valthorensDemo .vd-top{padding-left:5px}
+ #valthorensDemo .vd-logo{height:85px;max-height:none}
+ #valthorensDemo .vd-logo img{max-width:190px}
 }
 #valthorensDemo .vd-sector-head{background:#00385D}
 #valthorensDemo .vd-news-label{color:#00385D}
